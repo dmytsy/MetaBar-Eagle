@@ -1,0 +1,61 @@
+const S = {
+  add: 'Add', cancel: 'Cancel', close: 'Close', rows: 'rows', reading: 'Reading', err: 'Error', err_cancelled: 'Cancelled',
+  shown: (a, b) => `${a} of ${b} rows`,
+  n_rows: (n) => (n === 1 ? 'row' : 'rows'), n_cols: (n) => (n === 1 ? 'column' : 'columns'),
+  parsed_in: (s) => `${s} s`,
+  md5_ok: 'md5 matches', md5_bad: 'md5 does NOT match',
+  rows_ok: 'rows match', rows_bad: (a, b) => `rows: file says ${a}, read ${b}`,
+  bad_rows: (n) => `${n} rows with a different field count`,
+  empty_cells: (n) => `${n} empty cells (an error in GUARD)`,
+  truncated: (n) => `only the first ${n} rows read`,
+  not_utf8: 'not UTF-8: unreadable characters are shown as \uFFFD', open_quote: 'a quote is never closed: the rest of the file is one cell',
+  projected: (a, b) => `${a} of ${b} columns`,
+  gz_members: (n) => `gzip: ${n} members`, gz_stream: 'gzip',
+  grp_main: 'Main', grp_vt: 'VT', grp_sh: 'SH', grp_taxa: 'Taxa', grp_sg: 'SoilGrids', grp_chelsa: 'CHELSA', grp_wx: 'Weather',
+  hide_header: 'Hide header', show_header: 'Show header',
+  groups: 'Columns:', export_tsv: 'Save selection .tsv',
+  op_eq: '=', op_ne: '≠', op_contains: 'contains', op_gt: '>', op_ge: '≥', op_lt: '<', op_le: '≤', op_missing: 'missing', op_present: 'not missing',
+  column: 'Column', value: 'Value',
+  map_color: 'Colour:', none: '—', fit: 'Fit all',
+  map_sites: (s, r) => `${s} sites · ${r} rows with coordinates`,
+  map_nocoord: (n) => `${n} without coordinates`,
+  map_no_latlon: 'No latitude and longitude columns found in this table (latitude / longitude, lat / lon).',
+  map_samples: (n) => `${n} ${n === 1 ? 'row' : 'rows'}`,
+  map_only_site: 'Only this site', map_size: 'rows per site', map_size_lg: 'Rows per site',
+  other: 'Other', missing: 'missing',
+  ch_group_by: 'Groups', ch_split: 'Split by', ch_value: 'Value', ch_share: 'shares, %',
+  ch_rows: 'row count', ch_sum: (c) => `Σ ${c}`, ch_mat_sum: (g) => `Σ ${g}`, ch_mat_mean: 'mean share per row',
+  ch_x: 'X', ch_y: 'Y', ch_color: 'Colour', ch_log: 'log',
+  ch_cols_of: (g) => `${g}: columns`, ch_rank: (g, r) => `${g} → ${r}`,
+  ch_shown_groups: (a, b) => `${a} of ${b} groups shown`,
+  ch_points: (a, b) => (a < b ? `${a} of ${b} points shown` : `${a} points`),
+  ch_nodata: 'No data for this choice.',
+  ch_median: 'median', ch_iqr: 'quartiles', ch_range: 'range',
+  ch_click_filter: 'click: add a filter', save_png: 'Save PNG', ch_title_a: 'Compare groups', ch_title_b: 'Numeric variables',
+  fig_a: (v, x, s, pct) => `${v}${pct ? ' (%)' : ''} by ${x}${s ? `, split by ${s}` : ''}`,
+  fig_b: (x, y, g) => (y ? `${y} vs ${x}${g ? `, colour: ${g}` : ''}` : `${x}${g ? ` by ${g}` : ''}`),
+  nonzero: (n) => `non-zero: ${n}`,
+  zip_empty: (n) => `${n}: no TSV or CSV tables inside`, zip_title: 'Archive contents', folder_title: 'Folder files', zip_open: 'Open selected', zip_hint: 'Choose the tables to open.',
+  big_title: 'Large file', big_hint: 'This file is large. Choose the columns you need and, if you like, a row limit: reading is faster and uses less memory.',
+  big_maxrows: 'At most rows (empty = all)', big_verify: 'verify md5', big_all: 'all', big_none: 'none', big_read: 'Read',
+  schema_loaded: (n) => `column descriptions: ${n} fields`,
+  skipped: (a) => `Not a supported type, skipped: ${a.slice(0, 3).join(', ')}${a.length > 3 ? ` and ${a.length - 3} more` : ''}. Open TSV, CSV, TXT, GZ or ZIP.`,
+  tip_missing: { 1: 'N/F: not found', 2: 'N/A: not applicable', 3: 'N/V: not valid', 4: 'empty cell', 5: 'missing' },
+  e_noheader: 'no header line: the file is empty or holds only comments',
+  e_binary: 'not a text table (binary data or UTF-16)',
+  e_gzip: 'the compressed data is damaged or cut short',
+  e_zip: 'not a ZIP archive, or it is damaged', e_zip_crypt: 'the ZIP entry is encrypted',
+  e_zip_method: 'the ZIP entry uses an unsupported compression method (only stored and deflate are read)',
+  e_memory: 'too large to hold in memory (or a line is too long): open it again with fewer columns or a row limit',
+  e_worker: 'the reader stopped unexpectedly', e_leaflet: 'The map library could not be loaded (offline?).',
+  e_png: 'the image could not be made',
+};
+
+export function t(key, ...args) {
+  const v = Object.hasOwn(S, key) ? S[key] : key;
+  return typeof v === 'function' ? v(...args) : v;
+}
+
+export const fmtInt = new Intl.NumberFormat('en-US').format;
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+export const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ESC[ch]);
